@@ -69,7 +69,7 @@ gem "redis", "~> 6.0"
 gem "rack-attack", "~> 6.7"
 
 # Internationalization
-gem "rails-i18n", "~> 8.0"
+gem "rails-i18n", "~> 8.1"
 gem "http_accept_language", "~> 2.1"
 
 # CSV export (removed from Ruby default gems in 3.4)
