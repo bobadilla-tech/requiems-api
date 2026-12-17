@@ -101,7 +101,7 @@ GEM
       unicode (>= 0.4.4.5)
     csv (3.3.7)
     date (3.5.1)
-    debug (1.11.1)
+    debug (1.11.2)
       irb (~> 1.10)
       reline (>= 0.3.8)
     devise (5.0.4)
