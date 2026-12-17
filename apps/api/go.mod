@@ -79,5 +79,5 @@ require (
 	github.com/lib/pq v1.10.9 // indirect
 	golang.org/x/crypto v0.60.0
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 )
