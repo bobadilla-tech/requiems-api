@@ -15,7 +15,7 @@ class PlanConfig
         "500 requests/month",
         "30 requests/minute",
         "Community support",
-        "US data centers"
+        "EU data centers"
       ]
     },
     "developer" => {
@@ -28,7 +28,7 @@ class PlanConfig
         "100,000 requests/month",
         "5,000 requests/minute",
         "Email support",
-        "US data centers"
+        "EU data centers"
       ]
     },
     "business" => {
@@ -41,7 +41,7 @@ class PlanConfig
         "1M requests/month",
         "10,000 requests/minute",
         "Priority email support",
-        "US & EU data centers",
+        "EU data centers",
         "99.9% SLA"
       ]
     },
@@ -55,7 +55,7 @@ class PlanConfig
         "10M requests/month",
         "50,000 requests/minute",
         "24/7 priority support",
-        "US & EU data centers",
+        "EU data centers",
         "99.99% SLA",
         "Dedicated support engineer"
       ]
