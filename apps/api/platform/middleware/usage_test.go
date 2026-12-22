@@ -5,10 +5,12 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -355,7 +357,11 @@ func TestHeaderCredits_BoundsUnvalidatedParseInt(t *testing.T) {
 	}
 }
 
-func TestUsageQuota_RowLevelWriteDedupsOnConflict(t *testing.T) {
+// Two requests from one key can start within the same microsecond, the
+// resolution of the (api_key_id, used_at, endpoint) unique index. Both ran, so
+// both must be in the ledger: rows are counted as requests and summed to
+// rebuild the quota counter.
+func TestUsageQuota_CollidingRowsAreAllRecorded(t *testing.T) {
 	pool := setupUsageTestDB(t)
 	rdb := setupAPIKeyAuthTestRedis(t)
 
@@ -363,19 +369,28 @@ func TestUsageQuota_RowLevelWriteDedupsOnConflict(t *testing.T) {
 
 	userID := time.Now().UnixNano()
 	principal := APIKeyPrincipal{UserID: userID, APIKeyID: userID}
-	usedAt := time.Now().UTC()
+	usedAt := time.Now().UTC().Truncate(time.Microsecond)
 	t.Cleanup(func() { _, _ = pool.Exec(context.Background(), `DELETE FROM usage_logs WHERE user_id = $1`, userID) })
 
-	err1 := uq.insertUsageRow(context.Background(), principal, "/v1/text/advice", http.MethodGet, 1, 200, 5, usedAt)
-	err2 := uq.insertUsageRow(context.Background(), principal, "/v1/text/advice", http.MethodGet, 1, 200, 7, usedAt)
+	var wg sync.WaitGroup
+	for range 20 {
+		wg.Go(func() {
+			assert.NoError(t, uq.insertUsageRow(context.Background(), principal, "/v1/text/advice", http.MethodGet, 3, 200, 5, usedAt))
+		})
+	}
+	wg.Wait()
 
-	require.NoError(t, err1)
-	require.NoError(t, err2, "a colliding (api_key_id, used_at, endpoint) must be silently absorbed, not surfaced as an error")
+	var rows, credits int
+	var spread time.Duration
+	var first, last time.Time
+	require.NoError(t, pool.QueryRow(context.Background(),
+		`SELECT COUNT(*), SUM(credits_used), MIN(used_at), MAX(used_at) FROM usage_logs WHERE user_id = $1`,
+		userID).Scan(&rows, &credits, &first, &last))
+	spread = last.Sub(first)
 
-	var rowCount int
-	err := pool.QueryRow(context.Background(), `SELECT COUNT(*) FROM usage_logs WHERE user_id = $1`, userID).Scan(&rowCount)
-	require.NoError(t, err)
-	require.EqualValues(t, 1, rowCount)
+	assert.Equal(t, 20, rows)
+	assert.Equal(t, 60, credits)
+	assert.Less(t, spread, time.Millisecond, "used_at moves only by the collision offset")
 }
 
 func TestUsageQuota_EnterprisePlanNeverQuotaRejected(t *testing.T) {

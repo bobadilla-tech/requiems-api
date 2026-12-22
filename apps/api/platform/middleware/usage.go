@@ -535,11 +535,7 @@ func (u *UsageQuota) sumUsage(ctx context.Context, userID int64, cycle time.Time
 // quota check let through. credits_used defaults to 1 and is only
 // overridden by the X-Usage-Count response header — the same header
 // httpx.Handle/HandleBatch already set for the (today, exactly one) response
-// type implementing httpx.UsageCounter. On conflict with an existing row for
-// the same (api_key_id, used_at, endpoint) — a known, accepted dedup
-// collision under rapid same-second traffic, not addressed in this phase —
-// the row is silently dropped, matching Postgres's own DO NOTHING. If the
-// write itself fails (a real error, not a conflict), it's logged and
+// type implementing httpx.UsageCounter. If the write fails, it's logged and
 // dropped: the response has already been sent, so there's nothing left to
 // reject.
 func (u *UsageQuota) recordUsage(ctx context.Context, principal APIKeyPrincipal, r *http.Request, status int, usedAt, handlerStart time.Time, creditsUsed int64) {
@@ -592,6 +588,10 @@ func headerCredits(headers http.Header) int64 {
 	return 1
 }
 
+// maxUsedAtCollisions bounds how far insertUsageRow moves a row's used_at to
+// find a free slot.
+const maxUsedAtCollisions = 1000
+
 // insertUsageRow is split out from recordUsage so tests can force a
 // (api_key_id, used_at, endpoint) collision with an explicit usedAt, rather
 // than racing time.Now()'s microsecond precision.
@@ -599,18 +599,31 @@ func (u *UsageQuota) insertUsageRow(
 	ctx context.Context, principal APIKeyPrincipal, endpoint, method string,
 	creditsUsed int64, statusCode int, responseTimeMs int64, usedAt time.Time,
 ) error {
-	_, err := u.pool.Exec(ctx, `
+	// used_at has microsecond resolution and is unique per key and endpoint.
+	// Concurrent requests can land on the same value; each one ran, so move
+	// this row forward a microsecond rather than drop it.
+	for range maxUsedAtCollisions {
+		tag, err := u.pool.Exec(ctx, `
 		INSERT INTO usage_logs (
 			user_id, api_key_id, endpoint, credits_used, request_method,
 			status_code, response_time_ms, used_at, usage_date, created_at, updated_at
 		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $8, $8)
 		ON CONFLICT (api_key_id, used_at, endpoint) DO NOTHING
 	`,
-		principal.UserID, principal.APIKeyID, endpoint, creditsUsed, method,
-		statusCode, responseTimeMs, usedAt, usedAt.Format("2006-01-02"),
-	)
+			principal.UserID, principal.APIKeyID, endpoint, creditsUsed, method,
+			statusCode, responseTimeMs, usedAt, usedAt.Format("2006-01-02"),
+		)
+		if err != nil {
+			return err
+		}
+		if tag.RowsAffected() > 0 {
+			return nil
+		}
 
-	return err
+		usedAt = usedAt.Add(time.Microsecond)
+	}
+
+	return fmt.Errorf("no free used_at slot after %d collisions", maxUsedAtCollisions)
 }
 
 // cycleStart returns the most recent occurrence of anchor's day-of-month, at

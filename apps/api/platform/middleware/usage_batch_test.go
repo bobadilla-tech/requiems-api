@@ -35,7 +35,6 @@ type batchQuotaFixture struct {
 	batch    http.Handler
 	single   http.Handler
 	anchorAt time.Time
-	requests atomic.Int64
 }
 
 func newBatchQuotaFixture(t *testing.T, limit int64, fn func() error) *batchQuotaFixture {
@@ -72,9 +71,7 @@ func newBatchQuotaFixture(t *testing.T, limit int64, fn func() error) *batchQuot
 func (f *batchQuotaFixture) serve(h http.Handler, body string) *httptest.ResponseRecorder {
 	req := httptest.NewRequest(http.MethodPost, "/v1/test/batch", strings.NewReader(body))
 	req = req.WithContext(context.WithValue(req.Context(), apiKeyContextKey{}, APIKeyPrincipal{
-		// A key per request: usage_logs dedups on (api_key_id, used_at,
-		// endpoint), which concurrent requests can otherwise collide on.
-		UserID: f.userID, APIKeyID: f.userID + f.requests.Add(1), Plan: f.plan, CurrentPeriodStart: f.anchorAt,
+		UserID: f.userID, APIKeyID: f.userID, Plan: f.plan, CurrentPeriodStart: f.anchorAt,
 	}))
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
