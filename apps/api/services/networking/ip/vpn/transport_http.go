@@ -14,6 +14,9 @@ type BatchRequest struct {
 	IPs []string `json:"ips" validate:"required,min=1,max=50,dive,ip"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.IPs) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/ip/vpn/{ip}", httpx.Guard(svc, func(w http.ResponseWriter, r *http.Request) {
 		ip := net.ParseIP(getIP(r))

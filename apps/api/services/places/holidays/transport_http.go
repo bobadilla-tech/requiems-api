@@ -21,6 +21,9 @@ type BatchRequest struct {
 	Queries []BatchQuery `json:"queries" validate:"required,min=1,max=50,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Queries) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/holidays", func(w http.ResponseWriter, r *http.Request) {
 		if country := r.URL.Query().Get("country"); country != "" {

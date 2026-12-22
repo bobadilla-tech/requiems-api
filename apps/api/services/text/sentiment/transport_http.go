@@ -19,6 +19,9 @@ type BatchAnalyzeRequest struct {
 	Texts []string `json:"texts" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchAnalyzeRequest) BillableUnits() int { return len(r.Texts) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Post("/sentiment", httpx.Handle(
 		func(_ context.Context, req Request) (Result, error) {

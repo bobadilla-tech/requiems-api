@@ -21,6 +21,9 @@ type BatchDomainRequest struct {
 	Domains []string `json:"domains" validate:"required,min=1,max=10,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchDomainRequest) BillableUnits() int { return len(r.Domains) }
+
 // InfoBatcher is the interface used by the domain batch HTTP transport layer.
 type InfoBatcher interface {
 	GetInfoBatch(ctx context.Context, domains []string) []BatchDomainItem

@@ -22,6 +22,8 @@ type handleReq struct {
 	Name string `json:"name" validate:"required"`
 }
 
+func (handleReq) BillableUnits() int { return 1 }
+
 type handleRes struct {
 	Greeting string `json:"greeting"`
 }
@@ -372,4 +374,41 @@ func TestHandleGet_InternalError_Returns500(t *testing.T) {
 	err := json.NewDecoder(w.Body).Decode(&resp)
 	require.NoError(t, err)
 	assert.Equal(t, "internal_error", resp.Error)
+}
+
+func TestHandleBatch_ReservationOutcomes(t *testing.T) {
+	t.Parallel()
+
+	for name, tc := range map[string]struct {
+		err    error
+		status int
+		ran    bool
+	}{
+		"reserved":      {nil, http.StatusOK, true},
+		"over quota":    {httpx.ErrQuotaExceeded, http.StatusTooManyRequests, false},
+		"store failure": {errors.New("redis down"), http.StatusServiceUnavailable, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			var ran bool
+			var reserved int64
+			h := httpx.HandleBatch(func(_ context.Context, _ handleReq) (httpx.BatchResponse[handleRes], error) {
+				ran = true
+				return httpx.BatchResponse[handleRes]{}, nil
+			})
+
+			r := httptest.NewRequest(http.MethodPost, "/", strings.NewReader(`{"name":"x"}`))
+			r = r.WithContext(httpx.WithCreditReserver(r.Context(), func(_ context.Context, total int64) error {
+				reserved = total
+				return tc.err
+			}))
+			w := httptest.NewRecorder()
+			h(w, r)
+
+			assert.Equal(t, tc.status, w.Code)
+			assert.Equal(t, tc.ran, ran)
+			assert.EqualValues(t, 1, reserved)
+		})
+	}
 }

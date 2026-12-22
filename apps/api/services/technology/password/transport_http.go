@@ -21,6 +21,9 @@ type BatchPasswordRequest struct {
 	Items []Query `json:"items" validate:"required,min=1,max=50,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchPasswordRequest) BillableUnits() int { return len(r.Items) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/password", httpx.HandleGet(func(ctx context.Context, req Request) (Password, error) {
 		return svc.Generate(req.Length, req.Uppercase, req.Numbers, req.Symbols)

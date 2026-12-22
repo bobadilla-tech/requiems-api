@@ -15,6 +15,9 @@ type BatchRequest struct {
 	Signs []string `json:"signs" validate:"required,min=1,max=12,dive,required,oneof=aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn aquarius pisces"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Signs) }
+
 // RegisterRoutes mounts horoscope handlers on the given router.
 // Paths are relative to the parent mount point.
 func RegisterRoutes(r chi.Router, svc *Service) {

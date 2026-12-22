@@ -20,6 +20,9 @@ type BatchRequest struct {
 	Puzzles []string `json:"puzzles" validate:"required,min=1,max=20,dive,oneof=easy medium hard"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Puzzles) }
+
 // RegisterRoutes mounts sudoku handlers on the given router.
 // Paths are relative to the parent mount point (e.g. /v1/entertainment).
 func RegisterRoutes(r chi.Router, svc *Service) {

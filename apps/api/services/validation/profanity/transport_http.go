@@ -18,6 +18,9 @@ type BatchRequest struct {
 	Texts []string `json:"texts" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Texts) }
+
 // RegisterRoutes mounts the profanity check handler on the given router.
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Post("/profanity", httpx.Handle(

@@ -14,6 +14,9 @@ type BatchRequest struct {
 	Count int `json:"count" validate:"required,min=1,max=50"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return r.Count }
+
 // RegisterRoutes mounts jokes handlers on the given router.
 // Paths are relative to the parent mount point (/v1/entertainment).
 func RegisterRoutes(r chi.Router, svc *Service) {

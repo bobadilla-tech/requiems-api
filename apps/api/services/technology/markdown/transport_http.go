@@ -20,6 +20,9 @@ type BatchRequest struct {
 	Sanitize  bool     `json:"sanitize"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Markdowns) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Post("/markdown", httpx.Handle(
 		func(_ context.Context, req Request) (Response, error) {

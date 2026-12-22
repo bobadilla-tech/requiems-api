@@ -17,6 +17,9 @@ type BatchEmailNormalizationRequest struct {
 	Emails []string `json:"emails" validate:"required,min=1,max=100,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchEmailNormalizationRequest) BillableUnits() int { return len(r.Emails) }
+
 func RegisterRoutes(router chi.Router, svc *Service) {
 	router.Post("/normalize/batch", httpx.HandleBatch(func(_ context.Context, req BatchEmailNormalizationRequest) (httpx.BatchResponse[EmailNormalizationBatchItem], error) {
 		return httpx.BatchResponse[EmailNormalizationBatchItem]{Results: svc.NormalizeBatch(req.Emails)}, nil

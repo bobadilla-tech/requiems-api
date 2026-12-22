@@ -18,6 +18,9 @@ type BatchDetectRequest struct {
 	Texts []string `json:"texts" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchDetectRequest) BillableUnits() int { return len(r.Texts) }
+
 // RegisterRoutes mounts the detect-language handler on the given router.
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Post("/detect-language", httpx.Handle(

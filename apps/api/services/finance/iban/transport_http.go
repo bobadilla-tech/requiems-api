@@ -20,6 +20,9 @@ type BatchParseRequest struct {
 	Numbers []string `json:"numbers" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchParseRequest) BillableUnits() int { return len(r.Numbers) }
+
 // RegisterRoutes mounts IBAN handlers on the given router.
 // Paths are relative to the parent mount point (/v1/finance).
 func RegisterRoutes(r chi.Router, svc *Service) {

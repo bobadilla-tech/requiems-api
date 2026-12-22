@@ -18,6 +18,9 @@ type BatchValidateRequest struct {
 	Numbers []string `json:"numbers" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchValidateRequest) BillableUnits() int { return len(r.Numbers) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/phone", httpx.HandleGet(func(ctx context.Context, req ValidateRequest) (ValidateResponse, error) {
 		return svc.Validate(req.Number), nil

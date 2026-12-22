@@ -14,6 +14,9 @@ type BatchRequest struct {
 	Count int `json:"count" validate:"required,min=1,max=50"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return r.Count }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/advice", func(w http.ResponseWriter, r *http.Request) {
 		a, err := svc.Random(r.Context())

@@ -21,6 +21,9 @@ type BatchConvertRequest struct {
 	Items []ConvertQuery `json:"items" validate:"required,min=1,max=50,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchConvertRequest) BillableUnits() int { return len(r.Items) }
+
 // RegisterRoutes mounts the base conversion handler on the given router.
 // Paths are relative to the parent mount point.
 func RegisterRoutes(r chi.Router, svc *Service) {

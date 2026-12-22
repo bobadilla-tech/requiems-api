@@ -19,6 +19,9 @@ type BatchCheckRequest struct {
 	Emails []string `json:"emails" validate:"required,min=1,max=100,dive,email"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchCheckRequest) BillableUnits() int { return len(r.Emails) }
+
 // DomainsListQuery holds optional pagination parameters for domain listing.
 type DomainsListQuery struct {
 	Page    int `query:"page"     validate:"min=1"`

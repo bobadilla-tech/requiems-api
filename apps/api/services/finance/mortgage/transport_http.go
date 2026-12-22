@@ -20,6 +20,9 @@ type BatchRequest struct {
 	Mortgages []Request `json:"mortgages" validate:"required,min=1,max=50,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Mortgages) }
+
 // Calculator is the interface used by the HTTP transport layer.
 type Calculator interface {
 	Calculate(principal, annualRate float64, years int) Response

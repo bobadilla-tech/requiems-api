@@ -16,6 +16,9 @@ type BatchRequest struct {
 	Domains []string `json:"domains" validate:"required,min=1,max=50,dive,required,fqdn"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Domains) }
+
 // domainRe matches valid fully-qualified domain names.
 var domainRe = regexp.MustCompile(`^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$`)
 
