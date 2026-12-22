@@ -53,6 +53,10 @@ func Handle[Req any, Res any](
 			return
 		}
 
+		if !reserveCredits(w, r, req) {
+			return
+		}
+
 		res, err := fn(r.Context(), req)
 
 		if err != nil {
@@ -78,10 +82,11 @@ func Handle[Req any, Res any](
 	}
 }
 
-// HandleBatch is like Handle but for batch endpoints. It reads len(res.Results)
+// HandleBatch is like Handle but for batch endpoints. It reserves
+// req.BillableUnits() quota credits before running fn, reads len(res.Results)
 // to set the X-Usage-Count header (used by the auth gateway for per-item billing)
 // and auto-populates res.Total before writing the response.
-func HandleBatch[Req any, Item any](
+func HandleBatch[Req Billable, Item any](
 	fn func(ctx context.Context, req Req) (BatchResponse[Item], error),
 ) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -96,6 +101,10 @@ func HandleBatch[Req any, Item any](
 			}
 
 			Error(w, http.StatusBadRequest, "bad_request", cleanDecodeError(err))
+			return
+		}
+
+		if !reserveCredits(w, r, req) {
 			return
 		}
 

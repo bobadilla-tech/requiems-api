@@ -14,6 +14,9 @@ type BatchGenerateRequest struct {
 	Count int `json:"count" validate:"required,min=1,max=50"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchGenerateRequest) BillableUnits() int { return r.Count }
+
 // BatchGenerateResponse is the response for a batch random user generation request.
 type BatchGenerateResponse = httpx.BatchResponse[User]
 

@@ -10,7 +10,7 @@
    processed), not only per HTTP call.
 3. **Operational safety** — Strict body size limits, bounded batch sizes, and
    clear errors when limits are exceeded.
-4. **Gateway compatibility** — The auth gateway can apply the correct **usage
+4. **Gateway compatibility** — The usage middleware can apply the correct **usage
    multiplier** without custom per-route hacks where possible.
 
 ## Reference implementation
@@ -46,23 +46,22 @@ the doc for that specific API documents otherwise.
 
 ---
 
-## Auth gateway and billing
+## Quota and billing
 
-1. The Go process attaches **`X-Usage-Count`** on the response to the gateway
-   (internal; not a public contract for API clients).
-2. The auth gateway reads that header when recording usage. If it is a
-   **positive integer**, it becomes the **effective multiplier** for that
-   request; otherwise the gateway falls back to the static **per-route
-   multiplier** map (default **1**).
-3. The gateway **strips** `X-Usage-Count` before returning the response to the
-   public client, so keys are not exposed to billing internals.
+1. A batch request type implements `httpx.Billable`; `BillableUnits()` returns
+   the number of items. `HandleBatch` requires it at compile time, and `Handle`
+   honours it for batch endpoints with their own response shape.
+2. After validation and before the endpoint runs, the Go usage middleware
+   reserves that many credits atomically. A batch larger than the remaining
+   monthly quota is rejected whole with `429 quota_exceeded`: nothing runs and
+   nothing is charged.
+3. When the response is written, the reservation is reconciled to
+   **`X-Usage-Count`** (`HandleBatch` sets it to the number of results).
+   Client (4xx) and server (5xx) errors are not charged.
 
-**Important:** Any new batch endpoint that must consume **N** units of quota for
-**N** items **must** use `HandleBatch` (or equivalent that sets `X-Usage-Count`
-consistently). Otherwise a single HTTP request that processes 50 items might
-still count as **1** request.
-
----
+**Important:** Any new batch endpoint that consumes **N** units for **N** items
+**must** use `HandleBatch`, or `Handle` with a `Billable` request and a
+`UsageCounter` response.
 
 ## Standards for _new_ batch endpoints
 

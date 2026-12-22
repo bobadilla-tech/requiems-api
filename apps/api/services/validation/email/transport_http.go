@@ -18,6 +18,9 @@ type BatchRequest struct {
 	Emails []string `json:"emails" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Emails) }
+
 // RegisterRoutes registers HTTP routes for the validate package on r.
 // It registers a POST "/validate" endpoint that accepts a Request containing an email
 // and responds with a Validation produced by svc for the provided email.

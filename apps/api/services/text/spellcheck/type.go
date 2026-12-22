@@ -26,5 +26,8 @@ type BatchCheckRequest struct {
 	Texts []string `json:"texts" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchCheckRequest) BillableUnits() int { return len(r.Texts) }
+
 // BatchCheckResponse is the standard batch envelope for spell-check results.
 type BatchCheckResponse = httpx.BatchResponse[Result]

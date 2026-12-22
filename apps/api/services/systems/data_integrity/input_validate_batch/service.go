@@ -20,6 +20,9 @@ type Request struct {
 	Items []Item `json:"items" validate:"required,min=1,max=50,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r Request) BillableUnits() int { return len(r.Items) }
+
 // EmailResult carries the outcome of email validation and normalization.
 // Normalized is nil when Valid is false — no canonical form can be produced
 // for an invalid address.

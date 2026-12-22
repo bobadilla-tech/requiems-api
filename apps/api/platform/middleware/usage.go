@@ -44,6 +44,21 @@ end
 return redis.call("INCRBY", KEYS[1], ARGV[3])
 `)
 
+// quotaExtendScript adds to an existing reservation only if the result stays
+// within the limit (ARGV[2], negative for unlimited). Checking and incrementing
+// in one step means a rejected batch never inflates the counter, so it cannot
+// make a concurrent small request fail.
+var quotaExtendScript = redis.NewScript(`
+if redis.call("EXISTS", KEYS[1]) == 0 then
+  return -1
+end
+local limit = tonumber(ARGV[2])
+if limit >= 0 and tonumber(redis.call("GET", KEYS[1])) + tonumber(ARGV[1]) > limit then
+  return -2
+end
+return redis.call("INCRBY", KEYS[1], ARGV[1])
+`)
+
 var quotaAdjustScript = redis.NewScript(`
 if redis.call("EXISTS", KEYS[1]) == 0 then
   return -1
@@ -59,7 +74,8 @@ return redis.call("INCRBY", KEYS[1], ARGV[1])
 //     atomic reservation store; an unavailable reservation path fails closed.
 //     The counter reserves the authoritative route cost before the handler
 //     runs. If the reservation is over quota, it is rolled back because the
-//     request was not admitted.
+//     request was not admitted. Per-item requests (httpx.Billable) then
+//     extend the reservation to their item count before doing any work.
 //  2. A synchronous INSERT into usage_logs after the handler runs, skipped
 //     entirely for a request the quota check rejected.
 type UsageQuota struct {
@@ -267,10 +283,25 @@ func (u *UsageQuota) Middleware() func(http.Handler) http.Handler {
 			trackedCtx, routeMissed := trackRouteMiss(r.Context(), matcher)
 			r = r.WithContext(trackedCtx)
 
+			// Per-item handlers raise this before they run; settle reconciles
+			// from whatever was actually reserved.
+			reserved := requestedCredits
+			r = r.WithContext(httpx.WithCreditReserver(r.Context(), func(ctx context.Context, total int64) error {
+				if total <= reserved {
+					return nil
+				}
+				if err := u.extend(ctx, key, total-reserved, limits.RequestLimit); err != nil {
+					return err
+				}
+				reserved = total
+
+				return nil
+			}))
+
 			handlerStart := time.Now()
 			recovered, panicked := u.serve(ww, r, next, principal)
 
-			u.settle(r, principal, key, requestedCredits, now, handlerStart, ww, routeMissed(), panicked)
+			u.settle(r, principal, key, reserved, now, handlerStart, ww, routeMissed(), panicked)
 
 			if panicked && recovered == http.ErrAbortHandler {
 				// An intentional abort must still reach net/http.
@@ -442,6 +473,33 @@ func (u *UsageQuota) increment(ctx context.Context, key string, userID int64, cy
 	return 0, fmt.Errorf("redis quota reservation failed: %w", err)
 }
 
+// extend adds delta to an admitted request's reservation, atomically refusing
+// with httpx.ErrQuotaExceeded when that would pass limit (nil is unlimited).
+func (u *UsageQuota) extend(ctx context.Context, key string, delta int64, limit *int64) error {
+	ceiling := int64(-1)
+	if limit != nil {
+		ceiling = *limit
+	}
+
+	rctx, cancel := context.WithTimeout(ctx, redisCallTimeout)
+	defer cancel()
+
+	value, err := quotaExtendScript.Run(rctx, u.rdb, []string{key}, delta, ceiling).Int64()
+
+	switch {
+	case err != nil:
+		u.logger.Error("usage quota: failed to extend reservation, failing closed", "error", err)
+		return fmt.Errorf("redis quota extension failed: %w", err)
+	case value == -1:
+		u.logger.Error("usage quota: key disappeared before extension", "key", key)
+		return fmt.Errorf("quota key %q disappeared before extension", key)
+	case value == -2:
+		return httpx.ErrQuotaExceeded
+	}
+
+	return nil
+}
+
 // adjust applies a delta to the reserved counter. It detaches from the request
 // context's cancellation: a client that disconnects mid-request must not leave
 // Redis over-counted while the ledger says the request was free.
@@ -501,8 +559,8 @@ func (u *UsageQuota) recordUsage(ctx context.Context, principal APIKeyPrincipal,
 }
 
 // requestCredits returns the static, authoritative cost for a route before
-// dispatch. Dynamic batch costs are reconciled from the response header after
-// the handler runs; the request's X-Usage-Count header is never trusted.
+// dispatch. Per-item costs are reserved later, from the validated request body
+// (httpx.Billable); the request's X-Usage-Count header is never trusted.
 func requestCredits(r *http.Request) int64 {
 	if r.Method != http.MethodGet {
 		return 1

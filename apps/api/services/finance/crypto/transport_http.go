@@ -22,6 +22,9 @@ type BatchSymbolsRequest struct {
 	Symbols []string `json:"symbols" validate:"required,min=1,max=20,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchSymbolsRequest) BillableUnits() int { return len(r.Symbols) }
+
 // RegisterRoutes mounts crypto price handlers on the given router.
 // Paths are relative to the parent mount point (/v1/finance).
 func RegisterRoutes(r chi.Router, svc *Service) {

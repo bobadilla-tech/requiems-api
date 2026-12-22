@@ -53,6 +53,9 @@ type BatchRequest struct {
 	Variant string   `json:"variant" validate:"omitempty,oneof=standard url"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Values) }
+
 func (s *Service) EncodeBatch(values []string, variant string) []Result {
 	results := make([]Result, len(values))
 	for i, value := range values {

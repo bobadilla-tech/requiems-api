@@ -21,6 +21,9 @@ type BatchFormatRequest struct {
 	Items []Request `json:"items" validate:"required,min=1,max=20,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchFormatRequest) BillableUnits() int { return len(r.Items) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Post("/format", httpx.Handle(
 		func(_ context.Context, req Request) (Response, error) {

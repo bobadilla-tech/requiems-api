@@ -26,6 +26,9 @@ type BatchSlugsRequest struct {
 	Slugs []string `json:"slugs" validate:"required,min=1,max=20,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchSlugsRequest) BillableUnits() int { return len(r.Slugs) }
+
 // RegisterRoutes mounts commodity price handlers on the given router.
 // Paths are relative to the parent mount point (/v1/finance).
 func RegisterRoutes(r chi.Router, svc *Service) {

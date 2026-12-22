@@ -15,6 +15,9 @@ type BatchPostalRequest struct {
 	Items []Query `json:"items" validate:"required,min=1,max=50,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchPostalRequest) BillableUnits() int { return len(r.Items) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/postal/{code}", func(w http.ResponseWriter, r *http.Request) {
 		code := chi.URLParam(r, "code")

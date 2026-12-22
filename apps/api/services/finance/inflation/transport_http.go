@@ -22,6 +22,9 @@ type BatchRequest struct {
 	Countries []string `json:"countries" validate:"required,min=1,max=50,dive,iso3166_1_alpha2"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Countries) }
+
 // Getter is the interface used by the HTTP transport layer.
 type Getter interface {
 	GetInflation(ctx context.Context, countryCode string) (Response, error)

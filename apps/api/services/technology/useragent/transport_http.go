@@ -18,6 +18,9 @@ type BatchParseRequest struct {
 	UserAgents []string `json:"user_agents" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchParseRequest) BillableUnits() int { return len(r.UserAgents) }
+
 // BatchParseItem represents the parsed result for a single user agent in a batch request.
 type BatchParseItem struct {
 	UserAgent string `json:"user_agent"`

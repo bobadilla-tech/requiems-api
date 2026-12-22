@@ -14,6 +14,9 @@ type BatchThesaurusRequest struct {
 	Words []string `json:"words" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchThesaurusRequest) BillableUnits() int { return len(r.Words) }
+
 // RegisterRoutes mounts thesaurus handlers on the given router.
 // Paths are relative to the parent mount point.
 func RegisterRoutes(r chi.Router, svc *Service) {

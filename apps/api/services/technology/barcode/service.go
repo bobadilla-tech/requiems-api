@@ -113,6 +113,9 @@ type BatchRequest struct {
 	Items []BatchItem `json:"items" validate:"required,min=1,max=20,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Items) }
+
 // BatchResultItem is the result for a single item in a batch.
 type BatchResultItem struct {
 	Image   string `json:"image"`

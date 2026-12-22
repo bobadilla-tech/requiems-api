@@ -14,6 +14,9 @@ type BatchCitiesRequest struct {
 	Names []string `json:"names" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchCitiesRequest) BillableUnits() int { return len(r.Names) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/cities/{city}", func(w http.ResponseWriter, r *http.Request) {
 		name := chi.URLParam(r, "city")

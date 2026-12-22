@@ -24,6 +24,9 @@ type BatchQRRequest struct {
 	Items []Query `json:"items" validate:"required,min=1,max=50,dive"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchQRRequest) BillableUnits() int { return len(r.Items) }
+
 func RegisterRoutes(r chi.Router, svc *Service) {
 	// GET /qr — returns a raw PNG image (not JSON, must stay inline).
 	r.Get("/qr", func(w http.ResponseWriter, r *http.Request) {

@@ -24,10 +24,16 @@ type BatchRequest struct {
 	Addresses []string `json:"addresses" validate:"required,min=1,max=20,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchRequest) BillableUnits() int { return len(r.Addresses) }
+
 // ReverseBatchRequest is the input for the reverse geocode batch endpoint.
 type ReverseBatchRequest struct {
 	Items []ReverseQuery `json:"items" validate:"required,min=1,max=20,dive"`
 }
+
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r ReverseBatchRequest) BillableUnits() int { return len(r.Items) }
 
 func RegisterRoutes(r chi.Router, svc *Service) {
 	r.Get("/geocode", httpx.HandleGet(func(ctx context.Context, req Request) (GeocodeResponse, error) {

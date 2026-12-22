@@ -20,6 +20,9 @@ type BatchCounterRequest struct {
 	Namespaces []string `json:"namespaces" validate:"required,min=1,max=50,dive,required"`
 }
 
+// BillableUnits implements httpx.Billable: one credit per item.
+func (r BatchCounterRequest) BillableUnits() int { return len(r.Namespaces) }
+
 func RegisterRoutes(r chi.Router, svc Service) {
 	r.Group(func(validated chi.Router) {
 		validated.Use(middleware.ValidateURLParam("namespace", namespaceRe, namespaceValidationErrorMessage))
