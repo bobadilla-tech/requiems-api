@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-ARG RUBY_VERSION=3.4.8
+ARG RUBY_VERSION=3.4.13
 
 # ── PDF generator ─────────────────────────────────────────────────────────────
 # Only `tools/` is copied here, so this stage's cache is independent of the
