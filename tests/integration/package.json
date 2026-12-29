@@ -13,13 +13,13 @@
     "docs:perf:yaml": "tsx scripts/inject-perf-yaml.ts",
     "benchmark": "INTEGRATION_RUNS=50 UPDATE_PERF_BASELINE=true vitest run; pnpm run docs:perf:yaml"
   },
-  "dependencies": {},
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.0.0",
     "js-yaml": "^4.3.2",
-    "tsx": "^4.0.0",
+    "tsx": "^4.23.18",
     "typescript": "^5.5.4",
-    "vitest": "^4.1.11"
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
   }
 }
