@@ -6,7 +6,7 @@ author: "Eliaz Bobadilla"
 description: "How one YAML doc per endpoint became the single source of truth for our OpenAPI spec, our public docs, our AI agent skills, and five generated API clients — and the generalized pipeline pattern behind it."
 ---
 
-Every API doc page on requiems.xyz has a "copy as markdown" button that dumps a
+Every API doc page on requiemsapi.com has a "copy as markdown" button that dumps a
 fully-formed doc a user can paste straight into their agent. That part was
 never the hard part. The hard part is that the copy is a one-time paste: the
 moment the underlying doc changes, every already-pasted copy silently drifts
@@ -32,7 +32,7 @@ prose:
 api_id: advice
 api_name: Random Advice
 description: Get random pieces of advice and wisdom for inspiration, daily motivation, or content generation.
-base_url: https://api.requiems.xyz
+base_url: https://requiems.xyz
 endpoints:
   - name: Get Random Advice
     method: GET
@@ -74,7 +74,7 @@ apps/dashboard/config/api_docs/*.yml
         │
         ├──▶ apps/workers/auth-gateway (scripts/openapi/*.ts)
         │       └──▶ src/generated/openapi.ts ──▶ served at
-        │            https://api.requiems.xyz/openapi.json
+        │            https://requiems.xyz/openapi.json
         │                  │
         │                  ├──▶ apps/mcp (fetch-spec.ts + generate.ts)
         │                  │       └──▶ generated/tools/*.ts (MCP tool wrappers)
@@ -124,13 +124,13 @@ name: advice-get-advice
 api: Random Advice
 method: GET
 path: /v1/entertainment/advice
-base_url: https://api.requiems.xyz
+base_url: https://requiems.xyz
 description: Returns a random piece of advice
 ---
 
 ## Endpoint
 
-**GET https://api.requiems.xyz/v1/entertainment/advice**
+**GET https://requiems.xyz/v1/entertainment/advice**
 
 ## Get Random Advice
 

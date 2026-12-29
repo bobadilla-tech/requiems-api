@@ -484,7 +484,7 @@ function generateApiAuthPolicy() {
     pdf,
     `This policy is reviewed at minimum annually and updated as required when the ` +
       `authentication infrastructure changes. The current effective date is ${EFFECTIVE_DATE}. ` +
-      `For the latest version, visit requiems.xyz/en/security`,
+      `For the latest version, visit requiemsapi.com/en/security`,
   );
 
   finalize(pdf, "api-auth-policy.pdf");

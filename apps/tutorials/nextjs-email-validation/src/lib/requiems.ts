@@ -33,7 +33,7 @@ export async function validateEmail(email: string): Promise<ValidateEmailResult>
 	let response: Response;
 
 	try {
-		response = await fetch("https://api.requiems.xyz/v1/email/validate", {
+		response = await fetch("https://requiems.xyz/v1/email/validate", {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",

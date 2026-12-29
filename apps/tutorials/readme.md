@@ -1,6 +1,6 @@
 <p align="center">
   <p align="center">
-    <a href="https://requiems.xyz/?utm_source=github&utm_medium=logo" target="_blank">
+    <a href="https://requiemsapi.com/?utm_source=github&utm_medium=logo" target="_blank">
       <img src="https://raw.githubusercontent.com/bobadilla-tech/requiems-api/refs/heads/main/apps/dashboard/app/assets/images/logo.png" alt="Requiems API" width="280" />
     </a>
   </p>
@@ -12,27 +12,27 @@
   </p>
 </p>
 
-[![Get API Key](https://img.shields.io/badge/Get_API_Key-→-blue)](https://requiems.xyz)
-[![Documentation](https://img.shields.io/badge/Documentation-📖-green)](https://requiems.xyz/en/apis)
+[![Get API Key](https://img.shields.io/badge/Get_API_Key-→-blue)](https://requiemsapi.com)
+[![Documentation](https://img.shields.io/badge/Documentation-📖-green)](https://requiemsapi.com/en/apis)
 [![Contributing](https://img.shields.io/badge/Contributing-🤝-orange)](./contributing.md)
 
 ---
 
 This repo contains self-contained example projects that show how to use the
-[Requiems API](https://requiems.xyz) in real applications — from form validation
+[Requiems API](https://requiemsapi.com) in real applications — from form validation
 to financial dashboards, built with a variety of languages and frameworks.
 
 **One API key. 150+ endpoints. Start building in minutes.**
 
 ```bash
-curl -X POST https://api.requiems.xyz/v1/email/validate \
+curl -X POST https://requiems.xyz/v1/email/validate \
   -H "requiems-api-key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"email": "user@gmial.com"}'
 # → { "valid": false, "suggestion": "gmail.com" }
 ```
 
-Get your API key at [requiems.xyz](https://requiems.xyz).
+Get your API key at [requiemsapi.com](https://requiemsapi.com).
 
 ---
 
@@ -47,23 +47,23 @@ Get your API key at [requiems.xyz](https://requiems.xyz).
 ## API Categories
 
 All endpoints are documented at
-[requiems.xyz/en/apis](https://requiems.xyz/en/apis).
+[requiemsapi.com/en/apis](https://requiemsapi.com/en/apis).
 
 | Category                                              | Description                                                                               |
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [AI & Computer Vision](https://requiems.xyz/en/apis)  | Embeddings, face detection, image-to-text, object detection, sentiment, text similarity   |
-| [Animals](https://requiems.xyz/en/apis)               | Facts about animals, cats, and dogs                                                       |
-| [Email](https://requiems.xyz/en/apis)                 | Validate, normalize, and check disposable email addresses                                 |
-| [Entertainment](https://requiems.xyz/en/apis)         | Advice, jokes, horoscopes, trivia, sudoku, quotes, and more                               |
-| [Finance](https://requiems.xyz/en/apis)               | Stock prices, crypto, currency conversion, IBAN, VAT, mortgages, and 30+ more             |
-| [Health & Wellness](https://requiems.xyz/en/apis)     | Nutrition, recipes, exercises, hospitals, cocktails                                       |
-| [Internet & Technology](https://requiems.xyz/en/apis) | QR codes, barcodes, DNS lookup, IP lookup, WHOIS, password generation, user agent parsing |
-| [Miscellaneous](https://requiems.xyz/en/apis)         | Unit conversion, random users, holidays, historical events, baby names                    |
-| [Places](https://requiems.xyz/en/apis)                | Geocoding, timezones, weather, air quality, working days, country data                    |
-| [Text](https://requiems.xyz/en/apis)                  | Spell check, thesaurus, profanity filter, lorem ipsum, language detection, rhymes         |
-| [Transportation](https://requiems.xyz/en/apis)        | Cars, aircraft, airlines, airports, VIN lookup, electric vehicles                         |
-| [Weather](https://requiems.xyz/en/apis)               | Current and forecast weather data                                                         |
-| [Status](https://requiems.xyz/en/apis)                | API health and uptime                                                                     |
+| [AI & Computer Vision](https://requiemsapi.com/en/apis)  | Embeddings, face detection, image-to-text, object detection, sentiment, text similarity   |
+| [Animals](https://requiemsapi.com/en/apis)               | Facts about animals, cats, and dogs                                                       |
+| [Email](https://requiemsapi.com/en/apis)                 | Validate, normalize, and check disposable email addresses                                 |
+| [Entertainment](https://requiemsapi.com/en/apis)         | Advice, jokes, horoscopes, trivia, sudoku, quotes, and more                               |
+| [Finance](https://requiemsapi.com/en/apis)               | Stock prices, crypto, currency conversion, IBAN, VAT, mortgages, and 30+ more             |
+| [Health & Wellness](https://requiemsapi.com/en/apis)     | Nutrition, recipes, exercises, hospitals, cocktails                                       |
+| [Internet & Technology](https://requiemsapi.com/en/apis) | QR codes, barcodes, DNS lookup, IP lookup, WHOIS, password generation, user agent parsing |
+| [Miscellaneous](https://requiemsapi.com/en/apis)         | Unit conversion, random users, holidays, historical events, baby names                    |
+| [Places](https://requiemsapi.com/en/apis)                | Geocoding, timezones, weather, air quality, working days, country data                    |
+| [Text](https://requiemsapi.com/en/apis)                  | Spell check, thesaurus, profanity filter, lorem ipsum, language detection, rhymes         |
+| [Transportation](https://requiemsapi.com/en/apis)        | Cars, aircraft, airlines, airports, VIN lookup, electric vehicles                         |
+| [Weather](https://requiemsapi.com/en/apis)               | Current and forecast weather data                                                         |
+| [Status](https://requiemsapi.com/en/apis)                | API health and uptime                                                                     |
 
 ---
 

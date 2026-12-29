@@ -1,6 +1,6 @@
 <p align="center">
   <p align="center">
-    <a href="https://requiems.xyz/?utm_source=github&utm_medium=logo" target="_blank">
+    <a href="https://requiemsapi.com/?utm_source=github&utm_medium=logo" target="_blank">
       <img src="https://raw.githubusercontent.com/bobadilla-tech/requiems-api/refs/heads/main/apps/dashboard/app/assets/images/logo.png" alt="Requiems API" width="280" />
     </a>
   </p>
@@ -15,7 +15,7 @@
 # Requiems API Skills
 
 Installable AI skills that give your coding agent direct knowledge of
-[Requiems API](https://requiems.xyz), authentication, fraud detection, payments
+[Requiems API](https://requiemsapi.com), authentication, fraud detection, payments
 intelligence, and global data, all through one unified API.
 
 Drop a skill into your agent and start calling Requiems API endpoints without

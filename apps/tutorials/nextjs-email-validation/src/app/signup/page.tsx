@@ -53,7 +53,7 @@ export default async function SignupPage() {
           <div className="mt-10 pt-8 border-t border-slate-700">
             <p className="text-sm text-slate-500">Powered by</p>
             <p className="text-lg font-semibold text-white mt-1">Requiems API</p>
-            <p className="text-sm text-slate-400">requiems.xyz</p>
+            <p className="text-sm text-slate-400">requiemsapi.com</p>
           </div>
         </div>
       </div>

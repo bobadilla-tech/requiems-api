@@ -1,5 +1,5 @@
 // Server-side proxy route. The client calls /api/validate-email instead of
-// api.requiems.xyz directly so the REQUIEMS_API key never reaches the browser.
+// requiems.xyz directly so the REQUIEMS_API key never reaches the browser.
 
 import { NextRequest, NextResponse } from "next/server";
 import { validateEmail } from "@/lib/requiems";

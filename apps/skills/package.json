@@ -33,7 +33,7 @@
     "url": "git+https://github.com/bobadilla-tech/requiems-api.git",
     "directory": "apps/skills"
   },
-  "homepage": "https://requiems.xyz/en/skills",
+  "homepage": "https://requiemsapi.com",
   "dependencies": {
     "@types/node": "^26.1.1"
   }
