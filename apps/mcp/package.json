@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
     "scripts": {
       "fetch-spec": "bun run scripts/fetch-spec.ts",

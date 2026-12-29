@@ -10,7 +10,7 @@ import { requiemsRequest } from "../runtime";
  */
 export const inputSchema = z.object({
   address: z.string().optional().describe("Human-readable address string to geocode. Either address or coordinates is required."),
-  coordinates: z.record(z.any()).optional().describe("Coordinates object for reverse geocoding. Either address or coordinates is required. Shape: {lat: float, lng: float}"),
+  coordinates: z.record(z.string(), z.any()).optional().describe("Coordinates object for reverse geocoding. Either address or coordinates is required. Shape: {lat: float, lng: float}"),
   country_code: z.string().optional().describe("ISO 3166-1 alpha-2 country code hint. Overrides the geocoder-inferred country code when provided."),
 });
 

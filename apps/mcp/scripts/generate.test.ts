@@ -110,13 +110,13 @@ describe("zodFieldsForRequestBody", () => {
         expect(fields[0]?.zodExpr).toBe("z.array(z.string())");
     });
 
-    test("defers nested objects to z.record(z.any())", () => {
+    test("defers nested objects to z.record(z.string(), z.any())", () => {
         const fields = zodFieldsForRequestBody({
             type: "object",
             required: ["meta"],
             properties: { meta: { type: "object" } },
         });
-        expect(fields[0]?.zodExpr).toBe("z.record(z.any())");
+        expect(fields[0]?.zodExpr).toBe("z.record(z.string(), z.any())");
     });
 
     test("defers oneOf/anyOf to z.any()", () => {

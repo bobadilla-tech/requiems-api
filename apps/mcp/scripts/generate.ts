@@ -313,7 +313,7 @@ export function zodFieldsForRequestBody(
         } else if (propSchema.type === "object") {
             // Deferred per POC scope (section 11): nested objects beyond single
             // depth. Accept any plain object so valid requests aren't blocked.
-            zodExpr = "z.record(z.any())";
+            zodExpr = "z.record(z.string(), z.any())";
         } else {
             zodExpr = zodForParamSchema(propSchema);
         }
