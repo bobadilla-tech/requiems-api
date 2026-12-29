@@ -232,8 +232,8 @@ jobs:
         uses: actions/cache@v6
         with:
           path: apps/dashboard/tmp/cache
-          key: bootsnap-${{ runner.os }}-ruby3.4.8-${{ hashFiles('apps/dashboard/Gemfile.lock') }}
-          restore-keys: bootsnap-${{ runner.os }}-ruby3.4.8-
+          key: bootsnap-${{ runner.os }}-ruby3.4.13-${{ hashFiles('apps/dashboard/Gemfile.lock') }}
+          restore-keys: bootsnap-${{ runner.os }}-ruby3.4.13-
 
       - name: Load env defaults
         run: grep -v '^#' infra/docker/.env.example | grep -v '^$' | grep -v '=\s*$' >> $GITHUB_ENV
@@ -290,8 +290,8 @@ jobs:
         uses: actions/cache@v6
         with:
           path: apps/dashboard/tmp/cache
-          key: bootsnap-${{ runner.os }}-ruby3.4.8-${{ hashFiles('apps/dashboard/Gemfile.lock') }}
-          restore-keys: bootsnap-${{ runner.os }}-ruby3.4.8-
+          key: bootsnap-${{ runner.os }}-ruby3.4.13-${{ hashFiles('apps/dashboard/Gemfile.lock') }}
+          restore-keys: bootsnap-${{ runner.os }}-ruby3.4.13-
 
       - name: Brakeman security scan
         working-directory: apps/dashboard
