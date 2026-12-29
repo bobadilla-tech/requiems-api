@@ -1,7 +1,7 @@
 # Requiems API Tutorials — Claude Context
 
 This repo contains self-contained example projects demonstrating how to use the
-[Requiems API](https://requiems.xyz). Each project lives in its own directory,
+[Requiems API](https://requiemsapi.com). Each project lives in its own directory,
 uses real API calls, and is intended to be runnable from scratch in under five
 minutes.
 
@@ -23,17 +23,17 @@ The full API source code lives in the same repo: `../api/` (Go), with endpoint d
 
 | Detail           | Value                                    |
 | ---------------- | ---------------------------------------- |
-| Base URL         | `https://api.requiems.xyz`               |
+| Base URL         | `https://requiems.xyz`               |
 | Auth header      | `requiems-api-key: YOUR_API_KEY`         |
 | Content-Type     | `application/json`                       |
 | API key location | `.env` in `apps/tutorials/` → `REQUIEMS_API=...` |
-| Online docs      | https://requiems.xyz/en/apis             |
+| Online docs      | https://requiemsapi.com/en/apis             |
 | Local docs       | `../../docs/apis/`             |
 
 **Minimal request example:**
 
 ```bash
-curl -X POST https://api.requiems.xyz/v1/email/validate \
+curl -X POST https://requiems.xyz/v1/validation/email \
   -H "requiems-api-key: $REQUIEMS_API" \
   -H "Content-Type: application/json" \
   -d '{"email": "user@gmial.com"}'
@@ -136,4 +136,4 @@ All payload is inside `data`. Always check `data`, not the root object.
 
 | Directory                  | Status   | API Used                  |
 | -------------------------- | -------- | ------------------------- |
-| `nextjs-email-validation/` | Complete | `POST /v1/email/validate` |
+| `nextjs-email-validation/` | Complete | `POST /v1/validation/email` |

@@ -28,7 +28,7 @@ npm install @requiems/api-skills
 ## Problem
 
 Getting Requiems API's docs into an agent's context isn't the hard part — every
-API doc page on requiems.xyz already has a "copy as markdown" button that dumps
+API doc page on requiemsapi.com already has a "copy as markdown" button that dumps
 a fully-formed doc a user can paste straight into their agent. The actual
 problem is staleness: that copy is a one-time paste. The moment the underlying
 `api_docs/*.yml` changes, every already-pasted copy silently drifts out of date,
@@ -161,13 +161,13 @@ name: advice-get-advice
 api: Random Advice
 method: GET
 path: /v1/entertainment/advice
-base_url: https://api.requiems.xyz
+base_url: https://requiems.xyz
 description: Returns a random piece of advice
 ---
 
 ## Endpoint
 
-**GET https://api.requiems.xyz/v1/entertainment/advice**
+**GET https://requiems.xyz/v1/entertainment/advice**
 
 ## Get Random Advice
 
@@ -214,7 +214,7 @@ regenerates the API clients in a sibling job.
    the job ends: no PR, no version bump.
 5. Otherwise bumps the patch version (`npm version patch --no-git-tag-version`).
 6. Builds the PR body via `.github/scripts/build-skills-pr-body.sh`, linking the
-   `requiems.xyz/en/apis/<api_id>` page of each changed API.
+   `requiemsapi.com/en/apis/<api_id>` page of each changed API.
 7. Opens or updates a PR from `chore/automated-skill-regeneration` into `main`.
    Set the `SYNC_PR_TOKEN` secret so CI runs on that PR and auto-merge is
    enabled; PRs created with the default token do not trigger CI.

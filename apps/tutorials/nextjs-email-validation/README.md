@@ -1,7 +1,7 @@
 # Next.js Email Validation with Requiems API
 
 A tutorial project demonstrating real-time email validation in a
-Next.js 16 signup flow using the [Requiems API](https://requiems.xyz).
+Next.js 16 signup flow using the [Requiems API](https://requiemsapi.com).
 
 ## What this shows
 
@@ -19,7 +19,7 @@ Next.js 16 signup flow using the [Requiems API](https://requiems.xyz).
 ## Architecture
 
 ```
-Browser → /api/validate-email (Next.js proxy) → api.requiems.xyz/v1/email/validate
+Browser → /api/validate-email (Next.js proxy) → requiems.xyz/v1/validation/email
                   ↑
          REQUIEMS_API lives here only (no NEXT_PUBLIC_ prefix)
 ```
@@ -47,7 +47,7 @@ Required env vars:
 
 | Variable             | Description                                                             |
 | -------------------- | ----------------------------------------------------------------------- |
-| `REQUIEMS_API`       | Your Requiems API key — get one at [requiems.xyz](https://requiems.xyz) |
+| `REQUIEMS_API`       | Your Requiems API key — get one at [requiemsapi.com](https://requiemsapi.com) |
 | `BETTER_AUTH_SECRET` | Random secret ≥ 32 chars (`openssl rand -base64 32`)                    |
 | `BETTER_AUTH_URL`    | Base URL of your app (`http://localhost:3000` for local dev)            |
 
@@ -73,7 +73,7 @@ Open [http://localhost:3000](http://localhost:3000) — it redirects to `/signup
 
 ## API response fields
 
-All 8 fields from `POST /v1/email/validate` are displayed in the
+All 8 fields from `POST /v1/validation/email` are displayed in the
 `EmailValidationCard` component:
 
 ```json
@@ -106,4 +106,4 @@ See [src/lib/requiems.ts](src/lib/requiems.ts) for the exact fetch call.
 - **Better Auth** — `emailAndPassword` + `hooks.before`
 - **better-sqlite3** — local SQLite for demo (no external DB needed)
 - **@t3-oss/env-nextjs** — typed, validated env vars
-- **Requiems API** — `POST /v1/email/validate`
+- **Requiems API** — `POST /v1/validation/email`

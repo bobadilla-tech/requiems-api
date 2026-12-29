@@ -164,13 +164,10 @@ app.use(express.json());
 
 app.post("/qr", async (req, res) => {
   const { text } = req.body;
-  const response = await fetch("https://api.requiems.xyz/v1/tech/qr", {
-    method: "POST",
-    headers: {
-      "requiems-api-key": process.env.REQUIEMS_API,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ text }),
+  const url = new URL("https://requiems.xyz/v1/technology/qr/base64");
+  url.searchParams.set("data", text);
+  const response = await fetch(url, {
+    headers: { "requiems-api-key": process.env.REQUIEMS_API },
   });
   const { data } = await response.json();
   res.json(data);
@@ -230,7 +227,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEY = os.environ["REQUIEMS_API"]
-BASE_URL = "https://api.requiems.xyz"
+BASE_URL = "https://requiems.xyz"
 
 
 def spell_check(text: str) -> dict:
@@ -291,7 +288,7 @@ Short description (2-3 sentences) of the user-facing functionality.
 
 - Node.js 20+ / Python 3.12+ / etc.
 - pnpm / uv
-- A Requiems API key ([get one here](https://requiems.xyz))
+- A Requiems API key ([get one here](https://requiemsapi.com))
 
 ## Setup
 
@@ -315,7 +312,7 @@ pnpm dev # or: uv run python main.py \```
 
 ## API Used
 
-- [`POST /v1/{endpoint}`](https://requiems.xyz/en/apis) — brief description
+- [`POST /v1/{endpoint}`](https://requiemsapi.com/en/apis) — brief description
 ````
 
 ---
@@ -338,7 +335,7 @@ pnpm dev # or: uv run python main.py \```
 
 API docs are available two ways:
 
-- **Online**: https://requiems.xyz/en/apis
+- **Online**: https://requiemsapi.com/en/apis
 - **Local**: `../../docs/apis/{category}/{endpoint}.md`
 
 Categories: `ai-computer-vision`, `animals`, `email`, `entertainment`,

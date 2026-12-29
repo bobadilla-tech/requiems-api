@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Builds the body for the automated skill-regeneration PR: notes what
-# triggered the run, pings the review team, and links the requiems.xyz
+# triggered the run, pings the review team, and links the requiemsapi.com
 # doc page for each API that changed so reviewers can spot-check it.
 
 set -euo pipefail
@@ -24,7 +24,7 @@ OUTPUT_FILE="${1:-pr-body.md}"
     echo "Verify each endpoint below is still current — links are built from the API's \`api_id\`, which doesn't always match the source YAML filename 1:1."
     echo ""
     echo "$apis" | while read -r api; do
-      echo "- [$api](https://requiems.xyz/en/apis/$api)"
+      echo "- [$api](https://requiemsapi.com/en/apis/$api)"
     done
     echo ""
     echo "</details>"

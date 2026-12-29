@@ -25,7 +25,7 @@ class PrivateDeploymentMailerTest < ActionMailer::TestCase
 
     assert_equal [ @pdr.contact_email ], email.to
     assert_equal "Your Private Deployment Request — We're On It", email.subject
-    assert_includes email.body.encoded, "https://requiems.xyz/docs"
+    assert_includes email.body.encoded, "https://requiemsapi.com/en/apis"
   end
 
   test "admin_notification sends admin alert with reply_to" do
