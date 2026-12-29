@@ -26,14 +26,14 @@ export type ValidateEmailResult =
 	| { ok: false; error: string; status: number };
 
 /**
- * Calls POST /v1/email/validate on the Requiems API.
+ * Calls POST /v1/validation/email on the Requiems API.
  * Safe to call from Route Handlers, Server Actions, and Better Auth hooks only.
  */
 export async function validateEmail(email: string): Promise<ValidateEmailResult> {
 	let response: Response;
 
 	try {
-		response = await fetch("https://requiems.xyz/v1/email/validate", {
+		response = await fetch("https://requiems.xyz/v1/validation/email", {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",

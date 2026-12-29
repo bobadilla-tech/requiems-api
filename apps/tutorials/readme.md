@@ -25,7 +25,7 @@ to financial dashboards, built with a variety of languages and frameworks.
 **One API key. 150+ endpoints. Start building in minutes.**
 
 ```bash
-curl -X POST https://requiems.xyz/v1/email/validate \
+curl -X POST https://requiems.xyz/v1/validation/email \
   -H "requiems-api-key: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"email": "user@gmial.com"}'
@@ -40,7 +40,7 @@ Get your API key at [requiemsapi.com](https://requiemsapi.com).
 
 | Project                                              | Description                                                                                                                                    | Stack                                                           | API Used                  | Difficulty |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------- | ---------- |
-| [nextjs-email-validation](./nextjs-email-validation) | Real-time email validation in a signup flow — syntax, MX, disposable checks, typo suggestions, and normalization. Built as a YouTube tutorial. | Next.js 16 · TypeScript · Tailwind v4 · Better Auth · shadcn/ui | `POST /v1/email/validate` | Beginner   |
+| [nextjs-email-validation](./nextjs-email-validation) | Real-time email validation in a signup flow — syntax, MX, disposable checks, typo suggestions, and normalization. Built as a YouTube tutorial. | Next.js 16 · TypeScript · Tailwind v4 · Better Auth · shadcn/ui | `POST /v1/validation/email` | Beginner   |
 
 ---
 

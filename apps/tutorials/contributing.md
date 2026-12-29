@@ -164,13 +164,10 @@ app.use(express.json());
 
 app.post("/qr", async (req, res) => {
   const { text } = req.body;
-  const response = await fetch("https://requiems.xyz/v1/tech/qr", {
-    method: "POST",
-    headers: {
-      "requiems-api-key": process.env.REQUIEMS_API,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ text }),
+  const url = new URL("https://requiems.xyz/v1/technology/qr/base64");
+  url.searchParams.set("data", text);
+  const response = await fetch(url, {
+    headers: { "requiems-api-key": process.env.REQUIEMS_API },
   });
   const { data } = await response.json();
   res.json(data);

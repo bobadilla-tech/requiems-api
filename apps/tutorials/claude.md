@@ -33,7 +33,7 @@ The full API source code lives in the same repo: `../api/` (Go), with endpoint d
 **Minimal request example:**
 
 ```bash
-curl -X POST https://requiems.xyz/v1/email/validate \
+curl -X POST https://requiems.xyz/v1/validation/email \
   -H "requiems-api-key: $REQUIEMS_API" \
   -H "Content-Type: application/json" \
   -d '{"email": "user@gmial.com"}'
@@ -136,4 +136,4 @@ All payload is inside `data`. Always check `data`, not the root object.
 
 | Directory                  | Status   | API Used                  |
 | -------------------------- | -------- | ------------------------- |
-| `nextjs-email-validation/` | Complete | `POST /v1/email/validate` |
+| `nextjs-email-validation/` | Complete | `POST /v1/validation/email` |
