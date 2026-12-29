@@ -40,7 +40,7 @@ type ReverseGeocodeResponse struct {
 const (
 	cacheTTL    = 24 * time.Hour
 	httpTimeout = 10 * time.Second
-	userAgent   = "requiems-api/1.0 (https://requiems.xyz)"
+	userAgent   = "requiems-api/1.0 (https://requiemsapi.com)"
 )
 
 // Service performs geocoding and reverse geocoding via the Nominatim API,

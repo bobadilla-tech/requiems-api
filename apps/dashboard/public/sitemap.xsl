@@ -12,7 +12,7 @@
       <head>
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>Sitemap &#8212; requiems.xyz</title>
+        <title>Sitemap &#8212; requiemsapi.com</title>
         <style>
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
           body {
@@ -60,7 +60,7 @@
             <h1>XML Sitemap</h1>
             <p>
               <xsl:value-of select="count(sm:urlset/sm:url)"/>&#160;URLs &#8212;
-              <a href="https://requiems.xyz">requiems.xyz</a>
+              <a href="https://requiemsapi.com">requiemsapi.com</a>
             </p>
           </header>
           <table>

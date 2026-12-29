@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * OG Image Generator — 1200×630 PNG for requiems.xyz
+ * OG Image Generator — 1200×630 PNG for requiemsapi.com
  *
  * Usage:
  *   npm --prefix tools ci        # once, from apps/dashboard
@@ -123,7 +123,7 @@ ctx.fill();
 
 ctx.fillStyle = "#a5b4fc";
 ctx.font = "20px sans-serif";
-ctx.fillText("requiems.xyz", 145, 523);
+ctx.fillText("requiemsapi.com", 145, 523);
 
 ctx.fillStyle = "#6366f1";
 ctx.beginPath();
