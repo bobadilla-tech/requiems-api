@@ -115,20 +115,16 @@ All payload is inside `data`. Always check `data`, not the root object.
 
 ## API Categories Quick Reference
 
-| Category              | Local docs path                                  | Endpoint prefix       |
-| --------------------- | ------------------------------------------------ | --------------------- |
-| AI & Computer Vision  | `../../docs/apis/ai-computer-vision/`  | `/v1/ai/`             |
-| Animals               | `../../docs/apis/animals/`             | `/v1/animals/`        |
-| Email                 | `../../docs/apis/email/`               | `/v1/email/`          |
-| Entertainment         | `../../docs/apis/entertainment/`       | `/v1/entertainment/`  |
-| Finance               | `../../docs/apis/finance/`             | `/v1/finance/`        |
-| Health & Wellness     | `../../docs/apis/health-wellness/`     | `/v1/health/`         |
-| Internet & Technology | `../../docs/apis/internet-technology/` | `/v1/tech/`           |
-| Miscellaneous         | `../../docs/apis/miscellaneous/`       | `/v1/misc/`           |
-| Places                | `../../docs/apis/places/`              | `/v1/places/`         |
-| Text                  | `../../docs/apis/text/`                | `/v1/text/`           |
-| Transportation        | `../../docs/apis/transportation/`      | `/v1/transportation/` |
-| Weather               | `../../docs/apis/weather/`             | `/v1/weather/`        |
+| Category              | Local docs path                  | Endpoint prefix      |
+| --------------------- | -------------------------------- | -------------------- |
+| Developer Tools       | `../../docs/apis/technology/`    | `/v1/technology/`    |
+| Entertainment         | `../../docs/apis/entertainment/` | `/v1/entertainment/` |
+| Finance               | `../../docs/apis/finance/`       | `/v1/finance/`       |
+| Health                | `../../docs/apis/health/`        | `/v1/health/`        |
+| Networking & Internet | `../../docs/apis/networking/`    | `/v1/networking/`    |
+| Places                | `../../docs/apis/places/`        | `/v1/places/`        |
+| Text & Language       | `../../docs/apis/text/`          | `/v1/text/`          |
+| Validation            | `../../docs/apis/validation/`    | `/v1/validation/`    |
 
 ---
 

@@ -25,7 +25,7 @@ endpoints:
         required: true
         location: query
         description: The string to encode into the QR code (URL, text, or any string).
-        example: https://requiems.xyz
+        example: https://requiemsapi.com
       - name: size
         type: integer
         required: false
@@ -41,7 +41,7 @@ endpoints:
         example: medium
         default: medium
     request_example: |
-      GET /v1/technology/qr/base64?data=https%3A%2F%2Frequiems.xyz&size=256&recovery=medium
+      GET /v1/technology/qr/base64?data=https%3A%2F%2Frequiemsapi.com&size=256&recovery=medium
     response_example: |
       {
         "data": {
@@ -75,7 +75,7 @@ endpoints:
         description: Missing or invalid API key
     code_examples:
       curl: |
-        curl "https://requiems.xyz/v1/technology/qr/base64?data=https%3A%2F%2Frequiems.xyz&size=256" \
+        curl "https://requiems.xyz/v1/technology/qr/base64?data=https%3A%2F%2Frequiemsapi.com&size=256" \
           -H "requiems-api-key: YOUR_API_KEY"
       python: |
         import base64, requests
@@ -83,7 +83,7 @@ endpoints:
         response = requests.get(
             "https://requiems.xyz/v1/technology/qr/base64",
             headers={"requiems-api-key": "YOUR_API_KEY"},
-            params={"data": "https://requiems.xyz", "size": 256, "recovery": "medium"}
+            params={"data": "https://requiemsapi.com", "size": 256, "recovery": "medium"}
         )
         data = response.json()["data"]
 
@@ -94,7 +94,7 @@ endpoints:
       javascript: |
         const { data } = await fetch(
           'https://requiems.xyz/v1/technology/qr/base64?' +
-          new URLSearchParams({ data: 'https://requiems.xyz', size: 256, recovery: 'medium' }),
+          new URLSearchParams({ data: 'https://requiemsapi.com', size: 256, recovery: 'medium' }),
           { headers: { 'requiems-api-key': 'YOUR_API_KEY' } }
         ).then(r => r.json());
 
@@ -106,7 +106,7 @@ endpoints:
         require 'base64'
 
         uri = URI('https://requiems.xyz/v1/technology/qr/base64')
-        uri.query = URI.encode_www_form(data: 'https://requiems.xyz', size: 256)
+        uri.query = URI.encode_www_form(data: 'https://requiemsapi.com', size: 256)
 
         response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
           http.get(uri.request_uri, 'requiems-api-key' => 'YOUR_API_KEY')

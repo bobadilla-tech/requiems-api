@@ -26,7 +26,7 @@ Generate a QR code for any string and return a base64-encoded PNG. Configurable 
 ## Request Example
 
 ```json
-GET /v1/technology/qr/base64?data=https%3A%2F%2Frequiems.xyz&size=256&recovery=medium
+GET /v1/technology/qr/base64?data=https%3A%2F%2Frequiemsapi.com&size=256&recovery=medium
 ```
 
 ## Response Example

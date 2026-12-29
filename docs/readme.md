@@ -15,4 +15,4 @@ reference material maintained alongside the code.
 
 - [Getting started](./core/getting-started.md) (environment and local stack)
 - [Architecture](./core/architecture.md)
-- [User-facing API docs](https://requiems.xyz/docs)
+- [User-facing API docs](https://requiemsapi.com/en/apis)
