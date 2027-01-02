@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
 VisualStudioVersion = 12.0.0.0
 MinimumVisualStudioVersion = 10.0.0.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Org.OpenAPITools", "src\Org.OpenAPITools\Org.OpenAPITools.csproj", "{4A5394F8-CA28-4870-AAFE-45F77FDB2A57}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Org.OpenAPITools", "src\Org.OpenAPITools\Org.OpenAPITools.csproj", "{EBE82299-1E2D-42BF-AC81-4B52EF605F26}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -10,10 +10,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{4A5394F8-CA28-4870-AAFE-45F77FDB2A57}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4A5394F8-CA28-4870-AAFE-45F77FDB2A57}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4A5394F8-CA28-4870-AAFE-45F77FDB2A57}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4A5394F8-CA28-4870-AAFE-45F77FDB2A57}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EBE82299-1E2D-42BF-AC81-4B52EF605F26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EBE82299-1E2D-42BF-AC81-4B52EF605F26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EBE82299-1E2D-42BF-AC81-4B52EF605F26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EBE82299-1E2D-42BF-AC81-4B52EF605F26}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU
