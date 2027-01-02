@@ -3,4 +3,4 @@ source "https://rubygems.org"
 # Official Kamal, pinned exactly via Gemfile.lock. If an unreleased upstream fix
 # is ever needed, pin a commit (never a branch):
 #   gem "kamal", git: "https://github.com/basecamp/kamal.git", ref: "<sha>"
-gem "kamal", "~> 2.12"
+gem "kamal", "~> 2.13"
